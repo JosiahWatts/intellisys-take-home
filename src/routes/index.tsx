@@ -1,11 +1,8 @@
+import { TopStories } from "#/features/top-stories/top-stories";
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({ component: HomeView });
 
-function Home() {
-  return (
-    <main>
-      <h1>Hello World!</h1>
-    </main>
-  );
+function HomeView() {
+  return <TopStories />;
 }

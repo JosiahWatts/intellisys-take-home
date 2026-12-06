@@ -1,3 +1,6 @@
+import { Footer } from "#/components/layout/footer/footer";
+import { Header } from "#/components/layout/header/header";
+import { content, app, main } from "#/styles/index.css";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createRootRoute({
@@ -6,8 +9,14 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <>
-      <Outlet />
-    </>
+    <div className={app}>
+      <Header />
+      <main className={main}>
+        <div className={content}>
+          <Outlet />
+        </div>
+      </main>
+      <Footer />
+    </div>
   );
 }

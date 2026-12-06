@@ -1,12 +1,30 @@
 import { globalStyle } from "@vanilla-extract/css";
 import "./reset.css";
 
-globalStyle("body", {
+globalStyle("html, body, #app", {
+  height: "100%",
   margin: 0,
-  fontFamily: "system-ui, sans-serif",
 });
 
-globalStyle("main", {
-  width: "min(42rem, calc(100% - 2rem))",
-  margin: "4rem auto",
+globalStyle("body", {
+  fontFamily: "system-ui, sans-serif",
+  overflow: "hidden",
+});
+
+globalStyle("header", {
+  flex: "0 0 auto",
+  display: "flex",
+  justifyContent: "space-between",
+  padding: "1rem 4rem",
+  borderBottom: "1px solid gainsboro",
+});
+
+globalStyle("footer", {
+  flex: "0 0 auto",
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  minHeight: "60px",
+  padding: "0 4rem",
+  borderTop: "1px solid gainsboro",
 });
