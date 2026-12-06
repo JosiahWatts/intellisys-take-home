@@ -1,6 +1,8 @@
+import { header } from "./header.css";
+
 export function Header() {
   return (
-    <header>
+    <header className={header}>
       <span>NewsRoom</span>
     </header>
   );

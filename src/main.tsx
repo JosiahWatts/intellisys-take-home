@@ -1,12 +1,13 @@
-import "#/styles/global.css";
+// Order matters: vanilla-extract emits CSS in import order, so the reset must come first.
 import "#/styles/reset.css";
+import "#/styles/global.css";
 
+import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
+import { queryClient } from "./query-client";
 import { getRouter } from "./router";
 import { lightTheme } from "./styles/tokens/theme.css";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { queryClient } from "./query-client";
 
 document.body.classList.add(lightTheme);
 

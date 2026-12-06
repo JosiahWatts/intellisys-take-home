@@ -14,7 +14,7 @@ function TopStoriesView() {
 
   return (
     <div>
-      <h3 className={typography.eyebrow}>Top Stories</h3>
+      <h1 className={typography.eyebrow}>Top Stories</h1>
       <ArticleList articles={topStories.articles} />
     </div>
   );

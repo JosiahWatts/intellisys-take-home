@@ -1,14 +1,8 @@
-import { typography } from "#/styles/tokens/typography.css";
 import clsx from "clsx";
+import { typography } from "#/styles/tokens/typography.css";
 import type { Article } from "../../types";
-import { formatPublishedAt } from "../../utils/format-published-at";
-import {
-  articleCard,
-  articleCardImage,
-  articleCardImageContainer,
-  articleCardMetadata,
-  articleCardTitle,
-} from "./article-card.css";
+import { ArticleMeta } from "../article-meta/article-meta";
+import { articleCard, articleCardImage, articleCardTitle } from "./article-card.css";
 
 export interface ArticleCardProps {
   article: Article;
@@ -16,25 +10,15 @@ export interface ArticleCardProps {
 
 export function ArticleCard({ article }: ArticleCardProps) {
   return (
-    <div className={articleCard}>
+    <article className={articleCard}>
       <div>
-        <h3 className={clsx(typography.articleTitle, articleCardTitle)}>{article.title}</h3>
+        <h2 className={clsx(typography.articleTitle, articleCardTitle)}>{article.title}</h2>
         {article.description && <p className={typography.body}>{article.description}</p>}
-        <div className={clsx(typography.metadata, articleCardMetadata)}>
-          {article.author && (
-            <>
-              <span>{article.author}</span>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
-          <time dateTime={article.publishedAt}>{formatPublishedAt(article.publishedAt)}</time>
-        </div>
+        <ArticleMeta author={article.author} publishedAt={article.publishedAt} />
       </div>
       {article.imageUrl && (
-        <figure className={articleCardImageContainer}>
-          <img className={articleCardImage} src={article.imageUrl} alt="" />
-        </figure>
+        <img className={articleCardImage} src={article.imageUrl} alt="" loading="lazy" />
       )}
-    </div>
+    </article>
   );
 }

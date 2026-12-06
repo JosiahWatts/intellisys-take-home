@@ -25,23 +25,5 @@ globalStyle(":focus-visible", {
 
 globalStyle("::selection", {
   background: vars.color.primary,
-  color: "#ffffff",
-});
-
-globalStyle("header", {
-  flex: "0 0 auto",
-  display: "flex",
-  justifyContent: "space-between",
-  padding: "1rem 4rem",
-  borderBottom: "1px solid gainsboro",
-});
-
-globalStyle("footer", {
-  flex: "0 0 auto",
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  minHeight: "60px",
-  padding: "0 4rem",
-  borderTop: "1px solid gainsboro",
+  color: vars.color.onPrimary,
 });

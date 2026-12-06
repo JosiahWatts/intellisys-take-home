@@ -1,3 +1,4 @@
+import { typography } from "#/styles/tokens/typography.css";
 import type { Article } from "../../types";
 import { ArticleCard } from "../article-card/article-card";
 import { HeroArticleCard } from "../hero-article-card/hero-article-card";
@@ -8,13 +9,17 @@ export interface ArticleListProps {
 }
 
 export function ArticleList({ articles }: ArticleListProps) {
-  const hero = articles[0];
+  const [hero, ...rest] = articles;
+
+  if (!hero) {
+    return <p className={typography.body}>No articles found.</p>;
+  }
 
   return (
     <div>
       <HeroArticleCard article={hero} />
       <ul>
-        {articles.map((article) => (
+        {rest.map((article) => (
           <li className={articleListItem} key={article.id}>
             <ArticleCard article={article} />
           </li>

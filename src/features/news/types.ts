@@ -1,4 +1,3 @@
-/** App-facing article shape. Raw NewsAPI types stay inside `api/`. */
 export type Article = {
   /** NewsAPI has no id; the article URL is unique and stable across refetches. */
   id: string;

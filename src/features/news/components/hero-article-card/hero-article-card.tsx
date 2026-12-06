@@ -1,12 +1,10 @@
-import { typography } from "#/styles/tokens/typography.css";
 import clsx from "clsx";
+import { typography } from "#/styles/tokens/typography.css";
 import type { Article } from "../../types";
-import { formatPublishedAt } from "../../utils/format-published-at";
+import { ArticleMeta } from "../article-meta/article-meta";
 import {
   heroArticleCard,
   heroArticleCardImage,
-  heroArticleCardImageContainer,
-  heroArticleCardMetadata,
   heroArticleCardTitle,
 } from "./hero-article-card.css";
 
@@ -16,25 +14,13 @@ export interface HeroArticleCardProps {
 
 export function HeroArticleCard({ article }: HeroArticleCardProps) {
   return (
-    <div className={heroArticleCard}>
-      {article.imageUrl && (
-        <figure className={heroArticleCardImageContainer}>
-          <img className={heroArticleCardImage} src={article.imageUrl} alt="" />
-        </figure>
-      )}
+    <article className={heroArticleCard}>
+      {article.imageUrl && <img className={heroArticleCardImage} src={article.imageUrl} alt="" />}
       <div>
-        <h3 className={clsx(typography.display, heroArticleCardTitle)}>{article.title}</h3>
+        <h2 className={clsx(typography.display, heroArticleCardTitle)}>{article.title}</h2>
         {article.description && <p className={typography.body}>{article.description}</p>}
-        <div className={clsx(typography.metadata, heroArticleCardMetadata)}>
-          {article.author && (
-            <>
-              <span>{article.author}</span>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
-          <time dateTime={article.publishedAt}>{formatPublishedAt(article.publishedAt)}</time>
-        </div>
+        <ArticleMeta author={article.author} publishedAt={article.publishedAt} />
       </div>
-    </div>
+    </article>
   );
 }

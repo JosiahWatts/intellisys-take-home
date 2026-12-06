@@ -17,7 +17,6 @@ export function toArticle(raw: NewsApiArticle): Article {
   };
 }
 
-/** Unwraps a NewsAPI response into an ArticleFeed, throwing on API errors. */
 export function toArticleFeed(response: NewsApiResponse): ArticleFeed {
   if (response.status === "error") {
     throw new Error(response.message);
