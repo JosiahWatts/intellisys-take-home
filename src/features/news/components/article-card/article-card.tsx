@@ -1,6 +1,7 @@
 import { typography } from "#/styles/tokens/typography.css";
-import type { NewsApiArticle } from "../../api/news-api";
 import clsx from "clsx";
+import type { Article } from "../../types";
+import { formatPublishedAt } from "../../utils/format-published-at";
 import {
   articleCard,
   articleCardImage,
@@ -10,7 +11,7 @@ import {
 } from "./article-card.css";
 
 export interface ArticleCardProps {
-  article: NewsApiArticle;
+  article: Article;
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
@@ -18,16 +19,22 @@ export function ArticleCard({ article }: ArticleCardProps) {
     <div className={articleCard}>
       <div>
         <h3 className={clsx(typography.articleTitle, articleCardTitle)}>{article.title}</h3>
-        <p className={typography.body}>{article.description}</p>
+        {article.description && <p className={typography.body}>{article.description}</p>}
         <div className={clsx(typography.metadata, articleCardMetadata)}>
-          <span>{article.author}</span>
-          <span>·</span>
-          <time datatype="2018-07-07">July 7th</time>
+          {article.author && (
+            <>
+              <span>{article.author}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <time dateTime={article.publishedAt}>{formatPublishedAt(article.publishedAt)}</time>
         </div>
       </div>
-      <figure className={articleCardImageContainer}>
-        <img className={articleCardImage} src={article.urlToImage} alt="" />
-      </figure>
+      {article.imageUrl && (
+        <figure className={articleCardImageContainer}>
+          <img className={articleCardImage} src={article.imageUrl} alt="" />
+        </figure>
+      )}
     </div>
   );
 }

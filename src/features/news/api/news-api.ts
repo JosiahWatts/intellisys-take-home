@@ -1,4 +1,6 @@
+import type { ArticleFeed } from "../types";
 import { mockNewsResponse } from "./mock-data";
+import { toArticleFeed } from "./news-mappers";
 
 export type SearchParams = {
   q: string;
@@ -8,17 +10,17 @@ export type SearchParams = {
 };
 
 export type NewsApiArticle = {
-  author: string;
+  author: string | null;
   title: string;
   source: {
-    id: string;
+    id: string | null;
     name: string;
   };
-  description: string;
+  description: string | null;
   url: string;
-  urlToImage: string;
+  urlToImage: string | null;
   publishedAt: string;
-  content: string;
+  content: string | null;
 };
 
 export type NewsApiResponse =
@@ -38,16 +40,12 @@ class NewsApi {
   private readonly API_KEY = "";
   private readonly DEFAULT_COUNTRY = "us";
 
-  async search(_: SearchParams): Promise<NewsApiResponse> {
-    return new Promise((res) => {
-      res(mockNewsResponse);
-    });
+  async search(_: SearchParams): Promise<ArticleFeed> {
+    return toArticleFeed(mockNewsResponse);
   }
 
-  async getTopHeadlines(): Promise<NewsApiResponse> {
-    return new Promise((res) => {
-      res(mockNewsResponse);
-    });
+  async getTopHeadlines(): Promise<ArticleFeed> {
+    return toArticleFeed(mockNewsResponse);
   }
 }
 

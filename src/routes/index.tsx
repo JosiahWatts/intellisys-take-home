@@ -12,10 +12,6 @@ export const Route = createFileRoute("/")({
 function TopStoriesView() {
   const { data: topStories } = useSuspenseQuery(topStoriesQueryOptions());
 
-  if (topStories.status === "error") {
-    return <h1>Error</h1>;
-  }
-
   return (
     <div>
       <h3 className={typography.eyebrow}>Top Stories</h3>
