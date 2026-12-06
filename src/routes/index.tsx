@@ -1,6 +1,8 @@
-import { topStoriesQueryOptions } from "#/features/news/queries/news-queries";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { ArticleList } from "#/features/news/components/article-list/article-list";
+import { topStoriesQueryOptions } from "#/features/news/queries/news-queries";
+import { typography } from "#/styles/tokens/typography.css";
 
 export const Route = createFileRoute("/")({
   component: TopStoriesView,
@@ -8,11 +10,16 @@ export const Route = createFileRoute("/")({
 });
 
 function TopStoriesView() {
-  const { data: stories } = useSuspenseQuery(topStoriesQueryOptions());
+  const { data: topStories } = useSuspenseQuery(topStoriesQueryOptions());
 
-  if (stories.status === "error") {
+  if (topStories.status === "error") {
     return <h1>Error</h1>;
   }
 
-  return <h1>Top Stories({stories.totalResults})</h1>;
+  return (
+    <div>
+      <h3 className={typography.eyebrow}>Top Stories</h3>
+      <ArticleList articles={topStories.articles} />
+    </div>
+  );
 }

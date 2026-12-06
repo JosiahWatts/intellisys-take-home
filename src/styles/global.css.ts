@@ -10,7 +10,7 @@ globalStyle("html, body, #app", {
 globalStyle("body", {
   fontFamily: fonts.sans,
   background: vars.color.background,
-  color: vars.color.text,
+  color: vars.color.textBody,
   overflow: "hidden",
 });
 

@@ -23,11 +23,13 @@ globalStyle("html", {
 /* Remove default margin in favour of better control in authored CSS */
 globalStyle("body, h1, h2, h3, h4, p, figure, blockquote, dl, dd", {
   marginBlockEnd: 0,
+  marginBlockStart: 0,
 });
 
-/* Remove list styles when explicitly marked as lists */
-globalStyle("ul[role='list'], ol[role='list']", {
+globalStyle("ul, ol", {
   listStyle: "none",
+  margin: 0,
+  padding: 0,
 });
 
 /* Set core body defaults */

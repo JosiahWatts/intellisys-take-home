@@ -16,7 +16,7 @@ export const main = style({
 });
 
 export const content = style({
-  width: "min(42rem, calc(100% - 2rem))",
+  width: "min(50rem, calc(100% - 2rem))",
   marginInline: "auto",
   paddingBlock: "1rem",
 });
