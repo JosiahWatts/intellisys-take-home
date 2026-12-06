@@ -1,3 +1,5 @@
+import { typography } from "#/styles/tokens/typography.css";
+
 export function TopStories() {
-  return <h1>Top Stories</h1>;
+  return <h1 className={typography.pageTitle}>Top Stories</h1>;
 }

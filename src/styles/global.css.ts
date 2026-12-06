@@ -1,5 +1,6 @@
 import { globalStyle } from "@vanilla-extract/css";
-import "./reset.css";
+import { vars } from "./tokens/theme.css";
+import { fonts } from "./tokens/typography.css";
 
 globalStyle("html, body, #app", {
   height: "100%",
@@ -7,8 +8,24 @@ globalStyle("html, body, #app", {
 });
 
 globalStyle("body", {
-  fontFamily: "system-ui, sans-serif",
+  fontFamily: fonts.sans,
+  background: vars.color.background,
+  color: vars.color.text,
   overflow: "hidden",
+});
+
+globalStyle("button, input, textarea, select", {
+  color: "inherit",
+});
+
+globalStyle(":focus-visible", {
+  outline: "3px solid currentColor",
+  outlineOffset: "3px",
+});
+
+globalStyle("::selection", {
+  background: vars.color.primary,
+  color: "#ffffff",
 });
 
 globalStyle("header", {

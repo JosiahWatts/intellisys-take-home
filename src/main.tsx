@@ -1,8 +1,12 @@
-import "./styles/global.css";
+import "#/styles/global.css";
+import "#/styles/reset.css";
 
 import { RouterProvider } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
 import { getRouter } from "./router";
+import { lightTheme } from "./styles/tokens/theme.css";
+
+document.body.classList.add(lightTheme);
 
 const router = getRouter();
 
