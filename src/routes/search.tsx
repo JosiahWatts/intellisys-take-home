@@ -1,4 +1,3 @@
-import { Search } from "#/features/search/search";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/search")({
@@ -6,5 +5,5 @@ export const Route = createFileRoute("/search")({
 });
 
 function SearchView() {
-  return <Search />;
+  return <h1>Hi there</h1>;
 }

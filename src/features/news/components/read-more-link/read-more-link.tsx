@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { button } from "#/components/ui/button/button.css";
-import { ArrowUpRightIcon } from "#/components/ui/icons/arrow-up-right-icon";
+import { Icon } from "#/components/ui/icon/icon";
 import { visuallyHidden } from "#/styles/utilities.css";
 import type { Article } from "../../types";
 import { readMoreLink } from "./read-more-link.css";
@@ -18,7 +18,7 @@ export function ReadMoreLink({ article }: ReadMoreLinkProps) {
       rel="noopener noreferrer"
     >
       Read more
-      <ArrowUpRightIcon />
+      <Icon type="external" size={14} />
       <span className={visuallyHidden}>: {article.title} (opens another site)</span>
     </a>
   );
