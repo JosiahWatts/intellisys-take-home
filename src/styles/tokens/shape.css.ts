@@ -1,7 +1,7 @@
 export const shape = {
   radius: {
     sm: "6px",
-    md: "10px",
+    md: "8px",
     switch: "13px",
   },
 

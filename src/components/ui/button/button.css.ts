@@ -32,14 +32,14 @@ export const button = recipe({
   variants: {
     variant: {
       primary: {
-        height: rem(44),
-        paddingInline: space[6],
+        height: rem(36),
+        paddingInline: space[5],
         borderRadius: shape.radius.md,
         borderColor: vars.color.primary,
         background: vars.color.primary,
-        color: vars.color.onPrimary,
-        fontSize: fontSize.md,
-        fontWeight: 600,
+        color: vars.color.textOnPrimary,
+        fontSize: fontSize.sm,
+        fontWeight: 500,
         selectors: {
           "&:hover:not([data-disabled])": {
             borderColor: vars.color.primaryHover,

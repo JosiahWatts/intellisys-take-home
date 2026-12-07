@@ -26,5 +26,5 @@ globalStyle(":focus-visible", {
 
 globalStyle("::selection", {
   background: vars.color.primary,
-  color: vars.color.onPrimary,
+  color: vars.color.textOnPrimary,
 });

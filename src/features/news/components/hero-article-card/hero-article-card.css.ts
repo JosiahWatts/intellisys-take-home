@@ -1,7 +1,9 @@
 import { style } from "@vanilla-extract/css";
+import { media } from "#/styles/tokens/media.css";
 import { shape } from "#/styles/tokens/shape.css";
 import { space } from "#/styles/tokens/space.css";
 import { vars } from "#/styles/tokens/theme.css";
+import { fontSize, typography } from "#/styles/tokens/typography.css";
 
 export const heroArticleCard = style({
   display: "flex",
@@ -11,9 +13,17 @@ export const heroArticleCard = style({
   borderBottom: `1px solid ${vars.color.border}`,
 });
 
-export const heroArticleCardTitle = style({
-  color: vars.color.text,
-});
+export const heroArticleCardTitle = style([
+  typography.display,
+  {
+    color: vars.color.text,
+    "@media": {
+      [media.mobile]: {
+        fontSize: fontSize["3xl"],
+      },
+    },
+  },
+]);
 
 export const heroArticleCardImage = style({
   aspectRatio: "16/9",

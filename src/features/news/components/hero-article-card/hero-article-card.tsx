@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { typography } from "#/styles/tokens/typography.css";
 import type { Article } from "../../types";
 import { ArticleMeta } from "../article-meta/article-meta";
@@ -18,7 +17,7 @@ export function HeroArticleCard({ article }: HeroArticleCardProps) {
     <article className={heroArticleCard}>
       {article.imageUrl && <img className={heroArticleCardImage} src={article.imageUrl} alt="" />}
       <div>
-        <h2 className={clsx(typography.display, heroArticleCardTitle)}>{article.title}</h2>
+        <h2 className={heroArticleCardTitle}>{article.title}</h2>
         {article.description && <p className={typography.body}>{article.description}</p>}
         <ArticleMeta author={article.author} publishedAt={article.publishedAt} />
         <ReadMoreLink article={article} />

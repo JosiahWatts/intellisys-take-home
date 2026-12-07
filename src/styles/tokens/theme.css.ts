@@ -13,8 +13,10 @@ export const vars = createThemeContract({
 
     primary: null,
     primaryHover: null,
-    onPrimary: null,
+    primaryRing: null,
+    textOnPrimary: null,
     border: null,
+    borderInteractive: null,
     danger: null,
   },
 });
@@ -31,8 +33,10 @@ export const lightTheme = createTheme(vars, {
 
     primary: palette.blue[600],
     primaryHover: palette.blue[700],
-    onPrimary: palette.white,
+    primaryRing: palette.blue[200],
+    textOnPrimary: palette.white,
     border: palette.cream[300],
+    borderInteractive: palette.stone[600],
     danger: palette.red[700],
   },
 });
