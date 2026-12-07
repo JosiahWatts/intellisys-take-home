@@ -11,10 +11,7 @@ export const topStoriesQueryOptions = () => {
 };
 
 export type SearchQuery = Pick<SearchParams, "q" | "sortBy">;
-
-export type SearchResultsData = ArticleFeed & {
-  loadedPages: number;
-};
+export type SearchResultsData = ArticleFeed & { loadedPages: number };
 
 export const searchQueryOptions = (query: SearchQuery) => {
   return infiniteQueryOptions({
@@ -22,14 +19,21 @@ export const searchQueryOptions = (query: SearchQuery) => {
     queryFn: ({ pageParam, signal }) =>
       newsApi.search({ ...query, page: pageParam, pageSize: SEARCH_PAGE_SIZE }, signal),
     initialPageParam: 1,
-    getNextPageParam: (lastPage, _allPages, lastPageParam) => {
-      const reachableResults = Math.min(lastPage.totalResults, MAX_SEARCH_RESULTS);
-      const hasMore = lastPageParam * SEARCH_PAGE_SIZE < reachableResults;
-      return hasMore && lastPage.articles.length > 0 ? lastPageParam + 1 : undefined;
-    },
+    getNextPageParam,
     select: selectSearchResults,
   });
 };
+
+function getNextPageParam(lastPage: ArticleFeed, _allPages: ArticleFeed[], lastPageParam: number) {
+  const reachableResults = Math.min(lastPage.totalResults, MAX_SEARCH_RESULTS);
+  const hasMore = lastPageParam * SEARCH_PAGE_SIZE < reachableResults;
+
+  if (!hasMore || lastPage.articles.length === 0) {
+    return undefined;
+  }
+
+  return lastPageParam + 1;
+}
 
 /** Flattens loaded pages, dropping articles that shifted onto more than one page. */
 function selectSearchResults(data: InfiniteData<ArticleFeed, number>): SearchResultsData {

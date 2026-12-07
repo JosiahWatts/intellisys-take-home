@@ -1,4 +1,3 @@
-import { typography } from "#/styles/tokens/typography.css";
 import type { Article } from "../../types";
 import { ArticleMeta } from "../article-meta/article-meta";
 import { ReadMoreLink } from "../read-more-link/read-more-link";

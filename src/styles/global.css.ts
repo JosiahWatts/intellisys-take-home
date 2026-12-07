@@ -8,9 +8,14 @@ globalStyle("html, body", {
 });
 
 globalStyle("body", {
+  position: "relative",
   fontFamily: fonts.sans,
   background: vars.color.background,
   color: vars.color.textBody,
+});
+
+globalStyle("#app", {
+  isolation: "isolate",
 });
 
 globalStyle("button, input, textarea, select", {
