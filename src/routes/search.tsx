@@ -21,6 +21,13 @@ export const Route = createFileRoute("/search")({
     if (!deps.q) return;
     return context.queryClient.infiniteQuery(searchQueryOptions(deps));
   },
+  head: ({ match }) => ({
+    meta: [
+      {
+        title: match.search.q ? `Results for “${match.search.q}” | NewsRoom` : "Search | NewsRoom",
+      },
+    ],
+  }),
   component: SearchView,
 });
 

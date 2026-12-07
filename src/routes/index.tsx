@@ -6,6 +6,7 @@ import { topStoriesQueryOptions } from "#/features/news/queries/news-queries";
 import { typography } from "#/styles/tokens/typography.css";
 
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Top stories | NewsRoom" }] }),
   component: TopStoriesView,
   loader: ({ context }) => context.queryClient.query(topStoriesQueryOptions()),
 });
