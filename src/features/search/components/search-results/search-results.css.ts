@@ -7,7 +7,10 @@ export const searchResultsTitle = style([
   typography.pageTitle,
   {
     color: vars.color.text,
-    paddingBlockEnd: space[4],
-    borderBottom: `1px solid ${vars.color.border}`,
   },
 ]);
+
+export const searchResultsControls = style({
+  paddingBlock: space[4],
+  borderBottom: `1px solid ${vars.color.border}`,
+});

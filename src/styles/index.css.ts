@@ -14,6 +14,7 @@ export const main = style({
   minWidth: 0,
   overflowY: "auto",
   overscrollBehavior: "contain",
+  padding: space[4],
 });
 
 export const content = style({

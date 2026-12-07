@@ -2,9 +2,11 @@ import type { ArticleFeed } from "../types";
 import { mockNewsResponse } from "./mock-data";
 import { toArticleFeed } from "./news-mappers";
 
+export type SortBy = "relevancy" | "popularity" | "publishedAt";
+
 export type SearchParams = {
   q: string;
-  sortBy?: "relevancy" | "popularity" | "publishedAt";
+  sortBy?: SortBy;
   page?: number;
   pageSize?: number;
 };
