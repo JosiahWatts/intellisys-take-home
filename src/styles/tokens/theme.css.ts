@@ -19,6 +19,7 @@ export const vars = createThemeContract({
     border: null,
     borderInteractive: null,
     danger: null,
+    backdrop: null,
   },
 });
 
@@ -40,5 +41,6 @@ export const lightTheme = createTheme(vars, {
     border: palette.cream[300],
     borderInteractive: palette.stone[600],
     danger: palette.red[700],
+    backdrop: "rgb(17 24 39 / 0.45)",
   },
 });

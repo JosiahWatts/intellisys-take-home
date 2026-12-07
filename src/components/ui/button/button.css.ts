@@ -48,6 +48,22 @@ export const button = recipe({
         },
       },
 
+      outline: {
+        height: rem(36),
+        paddingInline: space[5],
+        borderRadius: shape.radius.md,
+        borderColor: vars.color.primary,
+        background: vars.color.surface,
+        color: vars.color.primary,
+        fontSize: fontSize.sm,
+        fontWeight: 500,
+        selectors: {
+          "&:hover:not([data-disabled])": {
+            background: vars.color.primaryTint,
+          },
+        },
+      },
+
       ghost: {
         height: rem(44),
         paddingInline: space[3],

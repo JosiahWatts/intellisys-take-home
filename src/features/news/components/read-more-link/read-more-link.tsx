@@ -1,8 +1,10 @@
 import clsx from "clsx";
+import type { MouseEvent } from "react";
 import { button } from "#/components/ui/button/button.css";
 import { Icon } from "#/components/ui/icon/icon";
 import { visuallyHidden } from "#/styles/utilities.css";
 import type { Article } from "../../types";
+import { leaveSiteDialogHandle } from "../leave-site-dialog/leave-site-dialog-handle";
 import { readMoreLink } from "./read-more-link.css";
 
 export interface ReadMoreLinkProps {
@@ -10,12 +12,21 @@ export interface ReadMoreLinkProps {
 }
 
 export function ReadMoreLink({ article }: ReadMoreLinkProps) {
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    // Let modified clicks (new tab, new window, download) go straight to the browser.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    leaveSiteDialogHandle.openWithPayload(article.url);
+  }
+
   return (
     <a
       className={clsx(button({ variant: "link" }), readMoreLink)}
       href={article.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleClick}
     >
       Read more
       <Icon type="external" size={14} />
