@@ -1,8 +1,20 @@
-import { ArrowUpRight, type LucideIcon, type LucideProps, Search, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CircleAlert,
+  type LucideIcon,
+  type LucideProps,
+  Search,
+  SearchX,
+  X,
+} from "lucide-react";
 
 const iconComponents = {
+  alert: CircleAlert,
+  arrowRight: ArrowRight,
   external: ArrowUpRight,
   search: Search,
+  searchX: SearchX,
   x: X,
 } satisfies Record<string, LucideIcon>;
 

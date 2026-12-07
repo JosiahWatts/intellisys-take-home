@@ -20,6 +20,8 @@ export const vars = createThemeContract({
     borderInteractive: null,
     danger: null,
     backdrop: null,
+    primaryWash: null,
+    dangerWash: null,
   },
 });
 
@@ -42,5 +44,7 @@ export const lightTheme = createTheme(vars, {
     borderInteractive: palette.stone[600],
     danger: palette.red[700],
     backdrop: "rgb(17 24 39 / 0.45)",
+    primaryWash: palette.blue[100],
+    dangerWash: palette.red[100],
   },
 });

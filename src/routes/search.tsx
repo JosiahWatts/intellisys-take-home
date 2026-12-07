@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { StatusMessage } from "#/components/ui/status-message/status-message";
 import type { SortBy } from "#/features/news/api/news-api";
 import { searchQueryOptions } from "#/features/news/queries/news-queries";
+import { BrowseTopStoriesLink } from "#/features/search/components/browse-top-stories-link/browse-top-stories-link";
 import { SearchResults } from "#/features/search/components/search-results/search-results";
 import { DEFAULT_SORT, isSortBy } from "#/features/search/sort-options";
-import { typography } from "#/styles/tokens/typography.css";
 
 type SearchRouteParams = {
   q: string;
@@ -28,7 +29,15 @@ function SearchView() {
   const navigate = Route.useNavigate();
 
   if (!q) {
-    return <h1 className={typography.pageTitle}>Search news</h1>;
+    return (
+      <StatusMessage
+        icon="search"
+        title="Enter a search term"
+        description="Try a topic, a person or a place to find articles."
+      >
+        <BrowseTopStoriesLink />
+      </StatusMessage>
+    );
   }
 
   return (

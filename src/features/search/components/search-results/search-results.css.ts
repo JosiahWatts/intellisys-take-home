@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { space } from "#/styles/tokens/space.css";
 import { vars } from "#/styles/tokens/theme.css";
-import { typography } from "#/styles/tokens/typography.css";
+import { fontSize, typography } from "#/styles/tokens/typography.css";
 
 export const searchResultsTitle = style([
   typography.pageTitle,
@@ -12,8 +12,15 @@ export const searchResultsTitle = style([
 
 export const loadMore = style({
   display: "flex",
-  justifyContent: "center",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: space[3],
   paddingBlock: space[8],
+});
+
+export const loadMoreError = style({
+  color: vars.color.danger,
+  fontSize: fontSize.sm,
 });
 
 export const searchResultsControls = style({
