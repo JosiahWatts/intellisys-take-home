@@ -7,6 +7,7 @@ export const shape = {
 
   focus: {
     width: "3px",
+    offset: "2px",
     style: "solid",
   },
 } as const;

@@ -1,4 +1,5 @@
 import { style } from "@vanilla-extract/css";
+import { space } from "./tokens/space.css";
 
 export const app = style({
   display: "flex",
@@ -16,7 +17,7 @@ export const main = style({
 });
 
 export const content = style({
-  width: "min(50rem, calc(100% - 2rem))",
+  width: `min(50rem, calc(100% - ${space[8]}))`,
   marginInline: "auto",
-  paddingBlock: "1rem",
+  paddingBlock: space[4],
 });

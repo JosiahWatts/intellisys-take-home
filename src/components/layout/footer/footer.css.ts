@@ -1,4 +1,5 @@
 import { style } from "@vanilla-extract/css";
+import { space } from "#/styles/tokens/space.css";
 import { vars } from "#/styles/tokens/theme.css";
 
 export const footer = style({
@@ -7,6 +8,6 @@ export const footer = style({
   justifyContent: "space-between",
   alignItems: "center",
   minHeight: "60px",
-  padding: "0 4rem",
+  paddingInline: space[16],
   borderTop: `1px solid ${vars.color.border}`,
 });

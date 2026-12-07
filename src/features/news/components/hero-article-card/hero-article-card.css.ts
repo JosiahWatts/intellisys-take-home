@@ -1,12 +1,13 @@
 import { style } from "@vanilla-extract/css";
 import { shape } from "#/styles/tokens/shape.css";
+import { space } from "#/styles/tokens/space.css";
 import { vars } from "#/styles/tokens/theme.css";
 
 export const heroArticleCard = style({
   display: "flex",
   flexDirection: "column",
-  padding: "1rem 0",
-  gap: "2rem",
+  paddingBlock: space[4],
+  gap: space[8],
   borderBottom: `1px solid ${vars.color.border}`,
 });
 

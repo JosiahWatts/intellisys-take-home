@@ -1,4 +1,5 @@
 import { globalStyle } from "@vanilla-extract/css";
+import { shape } from "./tokens/shape.css";
 import { vars } from "./tokens/theme.css";
 import { fonts } from "./tokens/typography.css";
 
@@ -19,8 +20,8 @@ globalStyle("button, input, textarea, select", {
 });
 
 globalStyle(":focus-visible", {
-  outline: "3px solid currentColor",
-  outlineOffset: "3px",
+  outline: `${shape.focus.width} ${shape.focus.style} currentColor`,
+  outlineOffset: shape.focus.offset,
 });
 
 globalStyle("::selection", {

@@ -11,6 +11,7 @@ export const vars = createThemeContract({
     textMuted: null,
 
     primary: null,
+    primaryStrong: null,
     onPrimary: null,
     border: null,
     danger: null,
@@ -27,6 +28,7 @@ export const lightTheme = createTheme(vars, {
     textMuted: palette.slate[500],
 
     primary: palette.blue[600],
+    primaryStrong: palette.blue[700],
     onPrimary: palette.white,
     border: palette.cream[300],
     danger: palette.red[700],

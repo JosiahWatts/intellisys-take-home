@@ -1,12 +1,13 @@
 import { style } from "@vanilla-extract/css";
 import { shape } from "#/styles/tokens/shape.css";
+import { space } from "#/styles/tokens/space.css";
 import { vars } from "#/styles/tokens/theme.css";
 
 export const articleCard = style({
   display: "flex",
   alignItems: "center",
-  padding: "1rem 0",
-  gap: "2rem",
+  paddingBlock: space[4],
+  gap: space[8],
 });
 
 export const articleCardTitle = style({
