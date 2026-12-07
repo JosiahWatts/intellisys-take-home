@@ -3,7 +3,6 @@ import type { NewsApiResponse, SearchParams } from "./news-api.types";
 import { toArticleFeed } from "./news-mappers";
 
 export const SEARCH_PAGE_SIZE = 20;
-
 /** NewsAPI's free tier refuses to page past the first 100 results. */
 export const MAX_SEARCH_RESULTS = 100;
 

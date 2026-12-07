@@ -10,7 +10,7 @@ export const header = style({
   flex: "0 0 auto",
   background: vars.color.background,
   display: "grid",
-  gridTemplateColumns: "1fr minmax(0, 36rem) 1fr",
+  gridTemplateColumns: "1fr minmax(0, 50rem) 1fr",
   alignItems: "center",
   gap: space[8],
   paddingBlock: space[4],

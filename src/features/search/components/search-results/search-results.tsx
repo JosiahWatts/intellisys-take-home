@@ -70,7 +70,7 @@ export function SearchResults({ query, sortBy, onSortChange }: SearchResultsProp
         <div className={loadMore}>
           {isFetchNextPageError && (
             <p role="alert" className={loadMoreError}>
-              Couldn’t load more results.
+              Couldn't load more results.
             </p>
           )}
           <Button
@@ -86,7 +86,7 @@ export function SearchResults({ query, sortBy, onSortChange }: SearchResultsProp
 
       {!hasNextPage && (
         <p ref={focusEndOfResults} tabIndex={-1} className={endOfResults}>
-          You’ve reached the end. You’re all caught up!
+          You've reached the end. You're all caught up!
         </p>
       )}
     </div>
