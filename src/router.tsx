@@ -12,7 +12,6 @@ export function getRouter() {
     },
     scrollRestoration: true,
     defaultPreload: "intent",
-    defaultPreloadStaleTime: 0,
     defaultPendingComponent: PageLoading,
     defaultPendingMs: 200,
     defaultErrorComponent: PageError,

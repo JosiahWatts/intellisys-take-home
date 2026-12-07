@@ -1,11 +1,12 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
-import { MAX_SEARCH_RESULTS, newsApi, SEARCH_PAGE_SIZE, type SearchParams } from "../api/news-api";
+import { MAX_SEARCH_RESULTS, newsApi, SEARCH_PAGE_SIZE } from "../api/news-api";
+import type { SearchParams } from "../api/news-api.types";
 import type { Article, ArticleFeed } from "../types";
 
 export const topStoriesQueryOptions = () => {
   return queryOptions({
     queryKey: ["news", "top-stories"],
-    queryFn: () => newsApi.getTopHeadlines(),
+    queryFn: ({ signal }) => newsApi.getTopHeadlines(signal),
   });
 };
 
@@ -18,8 +19,8 @@ export type SearchResultsData = ArticleFeed & {
 export const searchQueryOptions = (query: SearchQuery) => {
   return infiniteQueryOptions({
     queryKey: ["news", "search", query],
-    queryFn: ({ pageParam }) =>
-      newsApi.search({ ...query, page: pageParam, pageSize: SEARCH_PAGE_SIZE }),
+    queryFn: ({ pageParam, signal }) =>
+      newsApi.search({ ...query, page: pageParam, pageSize: SEARCH_PAGE_SIZE }, signal),
     initialPageParam: 1,
     getNextPageParam: (lastPage, _allPages, lastPageParam) => {
       const reachableResults = Math.min(lastPage.totalResults, MAX_SEARCH_RESULTS);

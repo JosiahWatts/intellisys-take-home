@@ -1,4 +1,4 @@
-import type { NewsApiArticle, NewsApiResponse } from "./news-api";
+import type { NewsApiArticle, NewsApiResponse } from "./news-api.types";
 
 export const mockNewsResponse: NewsApiResponse = {
   status: "ok",
@@ -69,7 +69,7 @@ export const mockNewsResponse: NewsApiResponse = {
 
 export const mockNewsError: NewsApiResponse = {
   status: "error",
-  error: "api_error",
+  code: "unexpectedError",
   message: "Something went wrong while fetching the latest news.",
 };
 

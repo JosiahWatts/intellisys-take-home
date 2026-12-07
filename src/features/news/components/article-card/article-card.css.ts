@@ -7,8 +7,9 @@ import { fontSize, typography } from "#/styles/tokens/typography.css";
 import { rem } from "#/styles/tokens/units";
 
 export const articleCard = style({
+  position: "relative",
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   paddingBlock: space[4],
   gap: space[8],
   "@media": {
@@ -22,6 +23,11 @@ export const articleCardTitle = style([
   typography.articleTitle,
   {
     color: vars.color.text,
+    selectors: {
+      [`${articleCard}:hover &`]: {
+        color: vars.color.primary,
+      },
+    },
     "@media": {
       [media.mobile]: {
         fontSize: fontSize.xl,
@@ -30,16 +36,41 @@ export const articleCardTitle = style([
   },
 ]);
 
-export const articleCardImage = style({
+export const articleCardDescription = style([
+  typography.body,
+  {
+    marginTop: space[2],
+  },
+]);
+
+export const articleCardImageFrame = style({
   flexShrink: 0,
-  aspectRatio: "3/2",
   borderRadius: shape.radius.sm,
+  overflow: "hidden",
+});
+
+export const articleCardImage = style({
+  aspectRatio: "3/2",
   height: 150,
   width: "auto",
   objectFit: "cover",
+  transition: "transform 0.6s ease",
+  selectors: {
+    [`${articleCard}:hover &, ${articleCard}:focus-within &`]: {
+      transform: "scale(1.03)",
+    },
+  },
   "@media": {
     [media.mobile]: {
       height: rem(96),
+    },
+    [media.reducedMotion]: {
+      transition: "none",
+      selectors: {
+        [`${articleCard}:hover &, ${articleCard}:focus-within &`]: {
+          transform: "none",
+        },
+      },
     },
   },
 });

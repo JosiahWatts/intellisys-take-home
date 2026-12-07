@@ -3,8 +3,7 @@ import { shape } from "./tokens/shape.css";
 import { vars } from "./tokens/theme.css";
 import { fonts } from "./tokens/typography.css";
 
-globalStyle("html, body, #app", {
-  height: "100%",
+globalStyle("html, body", {
   margin: 0,
 });
 
@@ -12,7 +11,6 @@ globalStyle("body", {
   fontFamily: fonts.sans,
   background: vars.color.background,
   color: vars.color.textBody,
-  overflow: "hidden",
 });
 
 globalStyle("button, input, textarea, select", {

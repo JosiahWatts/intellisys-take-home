@@ -1,7 +1,8 @@
 import { useIsFetching } from "@tanstack/react-query";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { SearchBar } from "#/features/search/components/search-bar/search-bar";
-import { header } from "./header.css";
+import { Logo } from "../logo/logo";
+import { header, logoLink } from "./header.css";
 
 export function Header() {
   const navigate = useNavigate();
@@ -15,7 +16,9 @@ export function Header() {
 
   return (
     <header className={header}>
-      <span>NewsRoom</span>
+      <Link to="/" className={logoLink}>
+        <Logo size="lg" />
+      </Link>
       <SearchBar
         defaultValue={q}
         pending={isSearching}

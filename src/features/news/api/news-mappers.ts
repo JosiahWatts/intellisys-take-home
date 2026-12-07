@@ -1,5 +1,5 @@
 import type { Article, ArticleFeed } from "../types";
-import type { NewsApiArticle, NewsApiResponse } from "./news-api";
+import type { NewsApiArticle, NewsApiResponse } from "./news-api.types";
 
 /** NewsAPI returns taken-down articles as placeholders with this title. */
 const REMOVED_PLACEHOLDER = "[Removed]";

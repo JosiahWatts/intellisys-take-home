@@ -6,6 +6,7 @@ import { vars } from "#/styles/tokens/theme.css";
 import { fontSize, typography } from "#/styles/tokens/typography.css";
 
 export const heroArticleCard = style({
+  position: "relative",
   display: "flex",
   flexDirection: "column",
   paddingBlock: space[4],
@@ -17,6 +18,11 @@ export const heroArticleCardTitle = style([
   typography.display,
   {
     color: vars.color.text,
+    selectors: {
+      [`${heroArticleCard}:hover &`]: {
+        color: vars.color.primary,
+      },
+    },
     "@media": {
       [media.mobile]: {
         fontSize: fontSize["3xl"],
@@ -25,10 +31,30 @@ export const heroArticleCardTitle = style([
   },
 ]);
 
+export const heroArticleCardImageFrame = style({
+  borderRadius: shape.radius.sm,
+  overflow: "hidden",
+});
+
 export const heroArticleCardImage = style({
   aspectRatio: "16/9",
-  borderRadius: shape.radius.sm,
   height: "auto",
   width: "100%",
   objectFit: "cover",
+  transition: "transform 0.6s ease",
+  selectors: {
+    [`${heroArticleCard}:hover &, ${heroArticleCard}:focus-within &`]: {
+      transform: "scale(1.03)",
+    },
+  },
+  "@media": {
+    [media.reducedMotion]: {
+      transition: "none",
+      selectors: {
+        [`${heroArticleCard}:hover &, ${heroArticleCard}:focus-within &`]: {
+          transform: "none",
+        },
+      },
+    },
+  },
 });

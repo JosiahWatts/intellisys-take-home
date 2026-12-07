@@ -5,6 +5,7 @@ import { ReadMoreLink } from "../read-more-link/read-more-link";
 import {
   heroArticleCard,
   heroArticleCardImage,
+  heroArticleCardImageFrame,
   heroArticleCardTitle,
 } from "./hero-article-card.css";
 
@@ -15,7 +16,11 @@ export interface HeroArticleCardProps {
 export function HeroArticleCard({ article }: HeroArticleCardProps) {
   return (
     <article className={heroArticleCard}>
-      {article.imageUrl && <img className={heroArticleCardImage} src={article.imageUrl} alt="" />}
+      {article.imageUrl && (
+        <div className={heroArticleCardImageFrame}>
+          <img className={heroArticleCardImage} src={article.imageUrl} alt="" />
+        </div>
+      )}
       <div>
         <h2 className={heroArticleCardTitle}>{article.title}</h2>
         {article.description && <p className={typography.body}>{article.description}</p>}

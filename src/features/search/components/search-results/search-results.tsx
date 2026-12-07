@@ -2,7 +2,7 @@ import { useSuspenseInfiniteQuery } from "@tanstack/react-query";
 import { Button } from "#/components/ui/button/button";
 import { SegmentedControl } from "#/components/ui/segmented-control/segmented-control";
 import { StatusMessage } from "#/components/ui/status-message/status-message";
-import type { SortBy } from "#/features/news/api/news-api";
+import type { SortBy } from "#/features/news/api/news-api.types";
 import { ArticleList } from "#/features/news/components/article-list/article-list";
 import { searchQueryOptions } from "#/features/news/queries/news-queries";
 import { visuallyHidden } from "#/styles/utilities.css";

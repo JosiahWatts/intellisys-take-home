@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { StatusMessage } from "#/components/ui/status-message/status-message";
-import type { SortBy } from "#/features/news/api/news-api";
+import type { SortBy } from "#/features/news/api/news-api.types";
 import { searchQueryOptions } from "#/features/news/queries/news-queries";
 import { BrowseTopStoriesLink } from "#/features/search/components/browse-top-stories-link/browse-top-stories-link";
 import { SearchResults } from "#/features/search/components/search-results/search-results";
@@ -46,6 +46,7 @@ function SearchView() {
       sortBy={sortBy}
       onSortChange={(nextSortBy) =>
         navigate({
+          resetScroll: false,
           search: (prev) => ({
             ...prev,
             sortBy: nextSortBy === DEFAULT_SORT ? undefined : nextSortBy,

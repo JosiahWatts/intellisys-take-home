@@ -4,16 +4,12 @@ import { space } from "./tokens/space.css";
 export const app = style({
   display: "flex",
   flexDirection: "column",
-  height: "100dvh",
-  overflow: "hidden",
+  minHeight: "100dvh",
 });
 
 export const main = style({
-  flex: "1 1 0",
-  minHeight: 0,
+  flex: "1 0 auto",
   minWidth: 0,
-  overflowY: "auto",
-  overscrollBehavior: "contain",
   padding: space[4],
 });
 
