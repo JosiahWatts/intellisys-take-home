@@ -15,6 +15,13 @@ export function SearchBar({ defaultValue = "", onSearch, pending = false }: Sear
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(defaultValue);
 
+  // The header never remounts, so reset the text when the URL's query changes (back button, links).
+  const [prevDefaultValue, setPrevDefaultValue] = useState(defaultValue);
+  if (defaultValue !== prevDefaultValue) {
+    setPrevDefaultValue(defaultValue);
+    setQuery(defaultValue);
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
