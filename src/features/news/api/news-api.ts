@@ -1,6 +1,13 @@
 import type { ArticleFeed } from "../types";
-import { mockNewsResponse } from "./mock-data";
+import { getMockSearchResponse, mockNewsResponse } from "./mock-data";
 import { toArticleFeed } from "./news-mappers";
+
+export const SEARCH_PAGE_SIZE = 20;
+
+/** NewsAPI's free tier refuses to page past the first 100 results. */
+export const MAX_SEARCH_RESULTS = 100;
+
+const MOCK_LATENCY_MS = 400;
 
 export type SortBy = "relevancy" | "popularity" | "publishedAt";
 
@@ -42,8 +49,9 @@ class NewsApi {
   private readonly API_KEY = "";
   private readonly DEFAULT_COUNTRY = "us";
 
-  async search(_: SearchParams): Promise<ArticleFeed> {
-    return toArticleFeed(mockNewsResponse);
+  async search({ page = 1, pageSize = SEARCH_PAGE_SIZE }: SearchParams): Promise<ArticleFeed> {
+    await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));
+    return toArticleFeed(getMockSearchResponse(page, pageSize));
   }
 
   async getTopHeadlines(): Promise<ArticleFeed> {

@@ -1,4 +1,4 @@
-import type { NewsApiResponse } from "./news-api";
+import type { NewsApiArticle, NewsApiResponse } from "./news-api";
 
 export const mockNewsResponse: NewsApiResponse = {
   status: "ok",
@@ -72,3 +72,26 @@ export const mockNewsError: NewsApiResponse = {
   error: "api_error",
   message: "Something went wrong while fetching the latest news.",
 };
+
+const MOCK_SEARCH_TOTAL_RESULTS = 45;
+
+/** Pages through a generated list of unique articles so pagination can be exercised. */
+export function getMockSearchResponse(page: number, pageSize: number): NewsApiResponse {
+  if (mockNewsResponse.status === "error") return mockNewsResponse;
+
+  const baseArticles = mockNewsResponse.articles;
+  const start = (page - 1) * pageSize;
+  const end = Math.min(start + pageSize, MOCK_SEARCH_TOTAL_RESULTS);
+  const articles: NewsApiArticle[] = [];
+
+  for (let index = start; index < end; index++) {
+    const article = baseArticles[index % baseArticles.length];
+    articles.push({
+      ...article,
+      title: `${article.title} (${index + 1})`,
+      url: `${article.url}?result=${index + 1}`,
+    });
+  }
+
+  return { status: "ok", totalResults: MOCK_SEARCH_TOTAL_RESULTS, articles };
+}

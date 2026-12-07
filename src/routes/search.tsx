@@ -18,7 +18,7 @@ export const Route = createFileRoute("/search")({
   loaderDeps: ({ search }) => ({ q: search.q, sortBy: search.sortBy ?? DEFAULT_SORT }),
   loader: ({ context, deps }) => {
     if (!deps.q) return;
-    return context.queryClient.query(searchQueryOptions(deps));
+    return context.queryClient.infiniteQuery(searchQueryOptions(deps));
   },
   component: SearchView,
 });
