@@ -5,6 +5,7 @@ import { toArticleFeed } from "./news-mappers";
 export const SEARCH_PAGE_SIZE = 20;
 /** NewsAPI's free tier refuses to page past the first 100 results. */
 export const MAX_SEARCH_RESULTS = 100;
+export const REQUEST_TIMEOUT_MS = 10000;
 
 type QueryParams = Record<string, string | number | undefined>;
 
@@ -41,10 +42,27 @@ class NewsApi {
       }
     }
 
-    const response = await fetch(`${this.BASE_URL}${path}?${searchParams}`, { signal });
+    const response = await this.fetchWithTimeout(`${this.BASE_URL}${path}?${searchParams}`, signal);
     const body: NewsApiResponse = await response.json();
 
     return toArticleFeed(body);
+  }
+
+  private async fetchWithTimeout(url: string, signal?: AbortSignal) {
+    const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+    const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+
+    try {
+      return await fetch(url, { signal: requestSignal });
+    } catch (err) {
+      const isTimeoutError = err instanceof DOMException && err.name === "TimeoutError";
+      if (isTimeoutError) {
+        throw new Error(
+          "The request took too long to complete. Check your connection and try again.",
+        );
+      }
+      throw err;
+    }
   }
 }
 

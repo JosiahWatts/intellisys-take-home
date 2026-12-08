@@ -17,8 +17,14 @@ export const Route = createFileRoute("/search")({
     sortBy: isSortBy(search.sortBy) ? search.sortBy : undefined,
   }),
   loaderDeps: ({ search }) => ({ q: search.q, sortBy: search.sortBy ?? DEFAULT_SORT }),
-  loader: ({ context, deps }) => {
+  loader: ({ context, deps, abortController }) => {
     if (!deps.q) return;
+
+    const { queryKey } = searchQueryOptions(deps);
+    abortController.signal.addEventListener("abort", () => {
+      context.queryClient.cancelQueries({ queryKey, exact: true });
+    });
+
     return context.queryClient.infiniteQuery(searchQueryOptions(deps));
   },
   head: ({ match }) => ({
