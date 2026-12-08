@@ -13,7 +13,8 @@ export const Route = createFileRoute("/")({
 
 function TopStoriesView() {
   const { data: topStories } = useSuspenseQuery(topStoriesQueryOptions());
-  const [hero, ...rest] = topStories.articles;
+  const hero = topStories.articles.find((article) => article.imageUrl) ?? topStories.articles[0];
+  const rest = topStories.articles.filter((article) => article !== hero);
 
   return (
     <div>

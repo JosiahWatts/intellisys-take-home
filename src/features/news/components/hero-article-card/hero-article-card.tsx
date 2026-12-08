@@ -1,5 +1,6 @@
 import { typography } from "#/styles/tokens/typography.css";
 import type { Article } from "../../types";
+import { ArticleImage } from "../article-image/article-image";
 import { ArticleMeta } from "../article-meta/article-meta";
 import { ReadMoreLink } from "../read-more-link/read-more-link";
 import {
@@ -16,11 +17,11 @@ export interface HeroArticleCardProps {
 export function HeroArticleCard({ article }: HeroArticleCardProps) {
   return (
     <article className={heroArticleCard}>
-      {article.imageUrl && (
-        <div className={heroArticleCardImageFrame}>
-          <img className={heroArticleCardImage} src={article.imageUrl} alt="" />
-        </div>
-      )}
+      <ArticleImage
+        src={article.imageUrl}
+        frameClassName={heroArticleCardImageFrame}
+        imageClassName={heroArticleCardImage}
+      />
       <div>
         <h2 className={heroArticleCardTitle}>{article.title}</h2>
         {article.description && <p className={typography.body}>{article.description}</p>}
