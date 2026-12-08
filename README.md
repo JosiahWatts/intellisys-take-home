@@ -23,7 +23,7 @@ I didn't make it to the bonus features, but I could absolutely talk about how I 
 ### Tooling Used:
 
 The application is built as a SPA using the following tools:
-- React
+- React (TypeScript)
 - TanStack Router 
     - pretty nice router that removes a lot of the things I don't like about React Router
 - TanStack Query 
@@ -37,16 +37,17 @@ The application is built as a SPA using the following tools:
 - Others
     - Vite, vitest, and RTL
 
-<br />
-
 ---
-### Regrets:
+### Regrets & Limitations:
 
-- NewsAPI API Key
+- News API API Key
     - this gets bundled into the app by vite, so it's definitely not deployable
         - api keys should never be in the UI (with exceptions, there are public ones)
     - also I learned that the api only takes browser requests from localhost on the free plan
     - next step would be a small server or proxy to hold the key. That's where BFFs are nice.
+
+- News API Pagination
+    - the NewsAPI sends short pages. pageSize (20) is a maximum, not a guarantee page count. Searching `apple` on 12/07 by relevancy, page 1 returned 3 articles and page 2 returned 1, while the endpoint reported there were 18587 total results. Kind of odd behavior.
 
 - Vanilla Extract
     - I have thoughts. It's a cool library and fit my use case for what I wanted, but the styling was partially annoying with the separation of files, and the way you handle selectors. Overall, 7/10.
