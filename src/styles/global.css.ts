@@ -1,10 +1,20 @@
-import { globalStyle } from "@vanilla-extract/css";
+import { assignVars, globalStyle } from "@vanilla-extract/css";
 import { shape } from "./tokens/shape.css";
-import { vars } from "./tokens/theme.css";
+import { darkTheme, lightTheme, vars } from "./tokens/theme.css";
 import { fonts } from "./tokens/typography.css";
 
 globalStyle("html, body", {
   margin: 0,
+});
+
+globalStyle(":root", {
+  colorScheme: "light dark",
+  vars: assignVars(vars, lightTheme),
+  "@media": {
+    "(prefers-color-scheme: dark)": {
+      vars: assignVars(vars, darkTheme),
+    },
+  },
 });
 
 globalStyle("body", {
