@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   CircleAlert,
   type LucideIcon,
   type LucideProps,
@@ -13,6 +14,7 @@ import {
 const iconComponents = {
   alert: CircleAlert,
   arrowRight: ArrowRight,
+  check: Check,
   external: ArrowUpRight,
   newspaper: Newspaper,
   search: Search,

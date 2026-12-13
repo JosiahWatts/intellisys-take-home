@@ -1,4 +1,5 @@
 import { style } from "@vanilla-extract/css";
+import { recipe } from "@vanilla-extract/recipes";
 import { media } from "#/styles/tokens/media.css";
 import { shape } from "#/styles/tokens/shape.css";
 import { space } from "#/styles/tokens/space.css";
@@ -14,22 +15,29 @@ export const heroArticleCard = style({
   borderBottom: `1px solid ${vars.color.border}`,
 });
 
-export const heroArticleCardTitle = style([
-  typography.display,
-  {
-    color: vars.color.text,
-    selectors: {
-      [`${heroArticleCard}:hover &`]: {
-        color: vars.color.primary,
+export const heroArticleCardTitle = recipe({
+  base: [
+    typography.display,
+    {
+      color: vars.color.text,
+      selectors: {
+        [`${heroArticleCard}:hover &`]: {
+          color: vars.color.primary,
+        },
+      },
+      "@media": {
+        [media.mobile]: {
+          fontSize: fontSize["3xl"],
+        },
       },
     },
-    "@media": {
-      [media.mobile]: {
-        fontSize: fontSize["3xl"],
-      },
+  ],
+  variants: {
+    visited: {
+      true: { color: vars.color.textMuted },
     },
   },
-]);
+});
 
 export const heroArticleCardImageFrame = style({
   borderRadius: shape.radius.sm,

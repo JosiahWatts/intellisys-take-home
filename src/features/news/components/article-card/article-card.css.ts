@@ -1,4 +1,5 @@
 import { style } from "@vanilla-extract/css";
+import { recipe } from "@vanilla-extract/recipes";
 import { media } from "#/styles/tokens/media.css";
 import { shape } from "#/styles/tokens/shape.css";
 import { space } from "#/styles/tokens/space.css";
@@ -19,22 +20,29 @@ export const articleCard = style({
   },
 });
 
-export const articleCardTitle = style([
-  typography.articleTitle,
-  {
-    color: vars.color.text,
-    selectors: {
-      [`${articleCard}:hover &`]: {
-        color: vars.color.primary,
+export const articleCardTitle = recipe({
+  base: [
+    typography.articleTitle,
+    {
+      color: vars.color.text,
+      selectors: {
+        [`${articleCard}:hover &`]: {
+          color: vars.color.primary,
+        },
+      },
+      "@media": {
+        [media.mobile]: {
+          fontSize: fontSize.xl,
+        },
       },
     },
-    "@media": {
-      [media.mobile]: {
-        fontSize: fontSize.xl,
-      },
+  ],
+  variants: {
+    visited: {
+      true: { color: vars.color.textMuted },
     },
   },
-]);
+});
 
 export const articleCardDescription = style([
   typography.body,

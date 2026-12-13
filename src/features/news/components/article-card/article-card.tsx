@@ -1,3 +1,4 @@
+import { useIsVisited } from "../../stores/visited-store";
 import type { Article } from "../../types";
 import { ArticleImage } from "../article-image/article-image";
 import { ArticleMeta } from "../article-meta/article-meta";
@@ -15,12 +16,14 @@ export interface ArticleCardProps {
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
+  const visited = useIsVisited(article.url);
+
   return (
     <article className={articleCard}>
       <div>
-        <h2 className={articleCardTitle}>{article.title}</h2>
+        <h2 className={articleCardTitle({ visited })}>{article.title}</h2>
         {article.description && <p className={articleCardDescription}>{article.description}</p>}
-        <ArticleMeta author={article.author} publishedAt={article.publishedAt} />
+        <ArticleMeta author={article.author} publishedAt={article.publishedAt} visited={visited} />
         <ReadMoreLink article={article} />
       </div>
       <ArticleImage
