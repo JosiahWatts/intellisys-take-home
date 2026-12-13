@@ -2,10 +2,13 @@ import { AlertDialog } from "#/components/ui/alert-dialog/alert-dialog";
 import { button } from "#/components/ui/button/button.css";
 import { Icon } from "#/components/ui/icon/icon";
 import { visuallyHidden } from "#/styles/utilities.css";
+import { useVisitedStore } from "../../stores/visited-store";
 import { getDomain } from "../../utils/get-domain";
 import { leaveSiteDialogHandle } from "./leave-site-dialog-handle";
 
 export function LeaveSiteDialog() {
+  const markVisited = useVisitedStore((state) => state.markVisited);
+
   return (
     <AlertDialog.Root handle={leaveSiteDialogHandle}>
       {({ payload: url }) => {
@@ -31,7 +34,10 @@ export function LeaveSiteDialog() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => leaveSiteDialogHandle.close()}
+                onClick={() => {
+                  markVisited(url);
+                  leaveSiteDialogHandle.close();
+                }}
               >
                 Continue to site
                 <Icon type="external" size={14} />
