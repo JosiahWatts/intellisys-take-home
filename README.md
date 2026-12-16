@@ -1,4 +1,4 @@
-# NewsRoom (Intellisys Take Home)
+# NewsRoom (Intelisys Take Home)
 
 Okay! This was a pretty fun application to build. I felt myself getting carried away here and there. It's definitely slightly overengineered, but I wanted to have some sort of showcase of how I typically go about building interfaces.
 
